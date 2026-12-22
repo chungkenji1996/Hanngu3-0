@@ -503,7 +503,7 @@ export default function AdminTopUpsPanel({
                   type="text"
                   value={bankForm.bankName}
                   onChange={(e) => setBankForm((p) => ({ ...p, bankName: e.target.value }))}
-                  placeholder="VD: Vietcombank"
+                  placeholder="VD: VietinBank"
                   className="w-full h-9 px-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-xs text-stone-900 dark:text-stone-100"
                 />
               </label>
@@ -515,7 +515,7 @@ export default function AdminTopUpsPanel({
                   type="text"
                   value={bankForm.accountNumber}
                   onChange={(e) => setBankForm((p) => ({ ...p, accountNumber: e.target.value }))}
-                  placeholder="VD: 0821000024966"
+                  placeholder="VD: 109889139861"
                   className="w-full h-9 px-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-xs font-mono text-stone-900 dark:text-stone-100"
                 />
               </label>
@@ -539,7 +539,7 @@ export default function AdminTopUpsPanel({
                   type="text"
                   value={bankForm.branch || ""}
                   onChange={(e) => setBankForm((p) => ({ ...p, branch: e.target.value }))}
-                  placeholder="VD: Trụ sở CN Thái Nguyên"
+                  placeholder="VD: CN KCN TIEN SON - PGD KCN VSIP BAC NINH"
                   className="w-full h-9 px-3 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-xs text-stone-900 dark:text-stone-100"
                 />
               </label>

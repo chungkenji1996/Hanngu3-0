@@ -1,14 +1,14 @@
 import { getShortStudentCode } from "./studentDisplay.ts";
 
 export const OWNER_DEFAULT_VIETQR_IMAGE =
-  "/assets/aistudio/1797932745474_847d8de4.jpg";
+  "/assets/aistudio/IPAY_1797981545643_share_bc53a923.jpg";
 
 export const DEFAULT_OWNER_BANK_CONFIG = {
-  bankName: "MB Bank",
-  bankBin: "970422",
-  accountNumber: "0975645170",
+  bankName: "VietinBank",
+  bankBin: "970415",
+  accountNumber: "109889139861",
   accountHolder: "PHAM VAN CHUNG",
-  branch: "",
+  branch: "CN KCN TIEN SON - PGD KCN VSIP BAC NINH",
   transferNotePrefix: "HSK",
   supportNote:
     "Quét mã VietQR để tự động điền đúng số tài khoản, số tiền và nội dung có kèm mã hội viên của bạn. Chuyển khoản xong vui lòng gửi ảnh bill để quản trị viên xác nhận kích hoạt gói.",
