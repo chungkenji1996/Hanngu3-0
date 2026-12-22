@@ -1,0 +1,1180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/app-level learner profile and display metadata scoped to the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the learner account badge.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL, preset key, or compressed base64 image.",
+          "maxLength": 65536
+        },
+        "preferredLevel": {
+          "type": "integer",
+          "description": "Last selected HSK level (1-9)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Isolated PII account details (email) accessible solely by the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "LearningProgressDoc": {
+      "title": "LearningProgressDoc",
+      "description": "Per-user HSK learning progress across vocabulary, writing, drills, speaking, listening, dialogue, and exams.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "masteredWordIds": {
+          "type": "array",
+          "description": "Bounded list of mastered vocabulary word IDs."
+        },
+        "writtenChars": {
+          "type": "array",
+          "description": "Bounded list of practiced Hanzi characters."
+        },
+        "drillCorrect": {
+          "type": "integer",
+          "description": "Cumulative correct drill count."
+        },
+        "drillTotal": {
+          "type": "integer",
+          "description": "Cumulative total drill attempts."
+        },
+        "drillWordStats": {
+          "type": "object",
+          "description": "Per-word drill accuracy breakdown keyed by word ID."
+        },
+        "dialogueCompletedIds": {
+          "type": "array",
+          "description": "Completed dialogue scenario IDs."
+        },
+        "spokenItemIds": {
+          "type": "array",
+          "description": "Practiced speaking item IDs."
+        },
+        "listenedTrackIds": {
+          "type": "array",
+          "description": "Completed listening track IDs."
+        },
+        "examAttempts": {
+          "type": "object",
+          "description": "Best exam scores keyed by exam ID."
+        },
+        "studySeconds": {
+          "type": "integer",
+          "description": "Cumulative active study time in seconds."
+        },
+        "dailyActivity": {
+          "type": "object",
+          "description": "Daily study minutes, drills, and exam counts keyed by YYYY-MM-DD."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "masteredWordIds",
+        "writtenChars",
+        "drillCorrect",
+        "drillTotal",
+        "drillWordStats",
+        "dialogueCompletedIds",
+        "spokenItemIds",
+        "listenedTrackIds",
+        "examAttempts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomVocabWord": {
+      "title": "CustomVocabWord",
+      "description": "Custom or AI-generated vocabulary card created for a specific learner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "description": "Word document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "level": {
+          "type": "integer",
+          "description": "HSK level (1-9)."
+        },
+        "hanzi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "radicalNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "strokesCount": {
+          "type": "integer"
+        },
+        "writingTip": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "exampleHanzi": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "examplePinyin": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "exampleMeaning": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "isAiGenerated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "id",
+        "level",
+        "hanzi",
+        "pinyin",
+        "meaning",
+        "partOfSpeech",
+        "radicalNote",
+        "strokesCount",
+        "writingTip",
+        "exampleHanzi",
+        "examplePinyin",
+        "exampleMeaning",
+        "isAiGenerated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityMember": {
+      "title": "CommunityMember",
+      "description": "Public non-PII learner summary shared across devices for friends and leaderboard synchronization.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public learner display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL or preset key.",
+          "maxLength": 65536
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Public invite code derived from user UID.",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "preferredLevel": {
+          "type": "integer",
+          "description": "Current HSK target level (1-9)."
+        },
+        "userLevel": {
+          "type": "integer",
+          "description": "Computed XP level."
+        },
+        "levelTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "totalXp": {
+          "type": "integer"
+        },
+        "studyMinutes": {
+          "type": "integer"
+        },
+        "exercisesCount": {
+          "type": "integer"
+        },
+        "examsCount": {
+          "type": "integer"
+        },
+        "isOnline": {
+          "type": "boolean",
+          "description": "Latest learner online/offline presence flag."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the learner's latest active heartbeat."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "inviteCode",
+        "preferredLevel",
+        "userLevel",
+        "levelTitle",
+        "totalXp",
+        "studyMinutes",
+        "exercisesCount",
+        "examsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicShareConfig": {
+      "title": "PublicShareConfig",
+      "description": "Shared canonical master app URL (link tổng) used by all referral links across instances and sessions.",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "masterShareBaseUrl": {
+          "type": "string",
+          "description": "Canonical HTTPS origin URL of the shared application.",
+          "minLength": 10,
+          "maxLength": 512,
+          "pattern": "^https://[^\\s]+$"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "docId",
+        "masterShareBaseUrl",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "EmailRegistryEntry": {
+      "title": "EmailRegistryEntry",
+      "description": "Privacy-preserving non-PII uniqueness index mapping a canonical SHA-256 email hash to a single owner UID so each email can register only one account.",
+      "type": "object",
+      "properties": {
+        "emailHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the canonicalized email address.",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the single account owning this email address.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "description": "Primary authentication provider that registered this email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "emailHash",
+        "ownerUid",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhoneRegistryEntry": {
+      "title": "PhoneRegistryEntry",
+      "description": "Privacy-preserving non-PII uniqueness index mapping a canonical SHA-256 phone hash to a single owner UID so each phone number can register only one account.",
+      "type": "object",
+      "properties": {
+        "phoneHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the canonicalized E.164 phone number.",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the single account owning this phone number.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "description": "Primary authentication provider that registered this phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "phoneHash",
+        "ownerUid",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateVault": {
+      "title": "UserPrivateVault",
+      "description": "Owner-only encrypted/hashed cross-device portable account snapshot stored under /users/{userId}/private/vault.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "preferredLevel": {
+          "type": "integer"
+        },
+        "passwordSalt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "passwordHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 256,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "recoverySalt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "recoveryHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 256,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "recoveryUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "passwordUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "activeVaultKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "wrappedSyncKey": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "vaultPayloadJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 700000
+        },
+        "vaultCreatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "vaultUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "version",
+        "displayName",
+        "email",
+        "preferredLevel",
+        "passwordSalt",
+        "passwordHash",
+        "vaultPayloadJson",
+        "vaultCreatedAt",
+        "vaultUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PasswordVaultLink": {
+      "title": "PasswordVaultLink",
+      "description": "Zero-PII AEAD-encrypted account snapshot keyed by a 256-bit PBKDF2-derived credential lookup key for cross-device Email+Password login.",
+      "type": "object",
+      "properties": {
+        "vaultKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cipherVersion": {
+          "type": "integer"
+        },
+        "encSalt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "wrapIv": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "wrappedDek": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256
+        },
+        "dataIv": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "ciphertext": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 800000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "vaultKey",
+        "ownerUid",
+        "cipherVersion",
+        "encSalt",
+        "wrapIv",
+        "wrappedDek",
+        "dataIv",
+        "ciphertext",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherState": {
+      "title": "TeacherState",
+      "description": "Per-student adaptive state for an AI HSK teacher, including chat history, evolved curriculum, adapted personality stats, and evolution logs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "description": "Teacher profile identifier (e.g. teacher-hsk1-f).",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionsCount": {
+          "type": "integer",
+          "description": "Number of completed 1-on-1 study sessions."
+        },
+        "curriculumVersion": {
+          "type": "integer",
+          "description": "Current evolved curriculum version number (>= 1)."
+        },
+        "selfStudyCount": {
+          "type": "integer",
+          "description": "Number of autonomous teacher self-study curriculum updates."
+        },
+        "lastSessionAt": {
+          "type": "string",
+          "description": "ISO timestamp of the last completed session.",
+          "maxLength": 64
+        },
+        "adaptedStats": {
+          "type": "object",
+          "description": "Six adapted personality indices (0-100): strictness, warmth, humor, creativity, depth, pacing."
+        },
+        "curriculum": {
+          "type": "object",
+          "description": "Current personalized curriculum snapshot including focus title, self-study notes, strengths/weaknesses, strategy adjustment, and up to 6 lessons."
+        },
+        "learnerProfile": {
+          "type": "object",
+          "description": "Adaptive learner memory and goals: estimated_hsk (<=40), mastered_vocab (<=40), weak_vocab (<=40), recurring_errors (<=20), teaching_adjustment (<=420), interests (<=240), available_minutes (5-240)."
+        },
+        "messages": {
+          "type": "array",
+          "description": "Bounded recent 1-on-1 classroom message history (max 50)."
+        },
+        "evolutionHistory": {
+          "type": "array",
+          "description": "Bounded history of curriculum evolution events (max 25)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "teacherId",
+        "sessionsCount",
+        "curriculumVersion",
+        "selfStudyCount",
+        "lastSessionAt",
+        "adaptedStats",
+        "curriculum",
+        "messages",
+        "evolutionHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeacherSessionArchive": {
+      "title": "TeacherSessionArchive",
+      "description": "Archived completed 1-on-1 teacher study session saved inside the learner's session folder when a lesson ends.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "description": "Archived session document ID.",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "description": "Teacher profile identifier.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherNameVi": {
+          "type": "string",
+          "description": "Teacher display name in Vietnamese.",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Session folder item title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local YYYY-MM-DD session date key.",
+          "maxLength": 16
+        },
+        "savedAt": {
+          "type": "string",
+          "description": "ISO timestamp when session was archived.",
+          "maxLength": 64
+        },
+        "estimatedHsk": {
+          "type": "string",
+          "description": "Estimated HSK level at end of session.",
+          "maxLength": 40
+        },
+        "turnsCount": {
+          "type": "integer",
+          "description": "Number of student turns in the session (0 to 10000)."
+        },
+        "summaryVi": {
+          "type": "string",
+          "description": "Session summary / Sổ liên lạc in Vietnamese.",
+          "maxLength": 1200
+        },
+        "homeworkVi": {
+          "type": "string",
+          "description": "Short homework assigned at session end.",
+          "maxLength": 500
+        },
+        "mistakesToWatchVi": {
+          "type": "array",
+          "description": "Bounded list of errors to watch (max 10)."
+        },
+        "masteredVocab": {
+          "type": "array",
+          "description": "Bounded list of mastered vocabulary items (max 40)."
+        },
+        "weakVocab": {
+          "type": "array",
+          "description": "Bounded list of weak vocabulary items (max 40)."
+        },
+        "messages": {
+          "type": "array",
+          "description": "Archived chat transcript messages (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "id",
+        "teacherId",
+        "teacherNameVi",
+        "title",
+        "dateKey",
+        "savedAt",
+        "estimatedHsk",
+        "turnsCount",
+        "summaryVi",
+        "homeworkVi",
+        "mistakesToWatchVi",
+        "masteredVocab",
+        "weakVocab",
+        "messages",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMemberControl": {
+      "title": "AdminMemberControl",
+      "description": "Owner-admin managed member permissions, role, VIP tier, expiration, VNĐ balance, suspension flag, and internal note.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Target student UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "vip", "moderator", "admin"],
+          "description": "Assigned platform role."
+        },
+        "vipTier": {
+          "type": "string",
+          "enum": ["free", "vip1", "vip2", "vip3", "vip_month", "vip_year", "vip_lifetime"],
+          "description": "Assigned VIP membership tier."
+        },
+        "vipExpiresAt": {
+          "type": "string",
+          "description": "Optional ISO timestamp for VIP expiration.",
+          "maxLength": 64
+        },
+        "balanceVnd": {
+          "type": "integer",
+          "description": "Member wallet balance in VNĐ (0 to 1,000,000,000)."
+        },
+        "isSuspended": {
+          "type": "boolean",
+          "description": "Whether the student account is suspended."
+        },
+        "canUseAi": {
+          "type": "boolean",
+          "description": "Whether AI tools are enabled for this member."
+        },
+        "canChatTeachers": {
+          "type": "boolean",
+          "description": "Whether 1-on-1 AI Teacher chat is enabled for this member."
+        },
+        "adminNote": {
+          "type": "string",
+          "description": "Internal admin note (max 500 chars).",
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Verified owner admin email that applied the last change.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "role",
+        "vipTier",
+        "balanceVnd",
+        "isSuspended",
+        "canUseAi",
+        "canChatTeachers",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable audit log recording owner-admin actions on member records (never stores plaintext passwords).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "enum": ["update_controls", "reset_password", "adjust_balance", "update_profile", "approve_topup", "reject_topup", "purchase_vip"]
+        },
+        "summaryVi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "targetUid",
+        "targetName",
+        "action",
+        "summaryVi",
+        "actorEmail",
+        "createdAt"
+      ]
+    },
+    "TopUpRequest": {
+      "title": "TopUpRequest",
+      "description": "Student deposit request with mandatory payment receipt proof awaiting owner-admin approval or rejection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 254 },
+        "amountVnd": { "type": "integer", "description": "Deposit amount in VND (10,000 to 100,000,000)." },
+        "targetPlanId": { "type": "string", "enum": ["vip1", "vip2", "vip3", "vip_lifetime"] },
+        "durationDays": { "type": "integer", "description": "Requested VIP package duration in days (1 to 730)." },
+        "activatedVipTier": { "type": "string", "enum": ["vip1", "vip2", "vip3", "vip_lifetime"] },
+        "activatedDurationDays": { "type": "integer", "description": "Activated VIP package duration in days (1 to 730)." },
+        "transferCode": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "transferNote": { "type": "string", "maxLength": 240 },
+        "billFileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "billUploadedAt": { "type": "string", "format": "date-time" },
+        "billHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 254 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "studentName", "amountVnd", "transferCode", "status", "createdAt", "updatedAt"]
+    },
+    "BankTransferConfig": {
+      "title": "BankTransferConfig",
+      "description": "Owner-admin managed VietQR bank transfer destination configuration readable by signed-in learners.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "enum": ["bankConfig"] },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bankBin": { "type": "string", "maxLength": 16 },
+        "accountNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "accountHolder": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "branch": { "type": "string", "maxLength": 160 },
+        "transferNotePrefix": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "supportNote": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "bankName", "accountNumber", "accountHolder", "transferNotePrefix", "updatedBy", "updatedAt"]
+    },
+    "SupportChatThread": {
+      "title": "SupportChatThread",
+      "description": "Live support chat thread metadata between one student and the owner admin.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 254 },
+        "lastMessageText": { "type": "string", "maxLength": 240 },
+        "lastMessageRole": { "type": "string", "enum": ["student", "admin"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadByAdmin": { "type": "integer" },
+        "unreadByStudent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "lastMessageText", "lastMessageRole", "lastMessageAt", "unreadByAdmin", "unreadByStudent", "updatedAt"]
+    },
+    "SupportChatMessage": {
+      "title": "SupportChatMessage",
+      "description": "Individual message inside a student-admin support chat thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["student", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentUid", "senderUid", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "AdminDirectoryEntry": {
+      "title": "AdminDirectoryEntry",
+      "description": "Write-only cross-link learner directory record readable solely by owner admin so Google, password, and guest accounts from every deployed link appear in Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "originHost": { "type": "string", "maxLength": 160 },
+        "authSource": { "type": "string", "enum": ["google", "password", "guest", "community"] },
+        "isQuickGuest": { "type": "boolean" },
+        "isGoogleLinked": { "type": "boolean" },
+        "hasLocalPassword": { "type": "boolean" },
+        "preferredLevel": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "userLevel": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "levelTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "totalXp": { "type": "integer", "minimum": 0 },
+        "studyMinutes": { "type": "integer", "minimum": 0 },
+        "exercisesCount": { "type": "integer", "minimum": 0 },
+        "examsCount": { "type": "integer", "minimum": 0 },
+        "masteredWordsCount": { "type": "integer", "minimum": 0 },
+        "writtenCharsCount": { "type": "integer", "minimum": 0 },
+        "spokenCount": { "type": "integer", "minimum": 0 },
+        "listenedCount": { "type": "integer", "minimum": 0 },
+        "dialoguesCount": { "type": "integer", "minimum": 0 },
+        "customWordsCount": { "type": "integer", "minimum": 0 },
+        "drillCorrect": { "type": "integer", "minimum": 0 },
+        "drillTotal": { "type": "integer", "minimum": 0 },
+        "isOnline": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "authSource", "preferredLevel", "userLevel", "levelTitle", "totalXp", "studyMinutes", "exercisesCount", "examsCount", "isOnline", "createdAt", "updatedAt"]
+    },
+    "DeviceRegistrationEntry": {
+      "title": "DeviceRegistrationEntry",
+      "description": "Zero-PII SHA-256 device hash tracker enforcing a rolling 30-day cap of 3 new accounts created per device across all deployed links.",
+      "type": "object",
+      "properties": {
+        "deviceHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "timestamps": { "type": "array", "items": { "type": "string" } },
+        "count": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "originHost": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceHash", "timestamps", "count", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner account root document storing non-PII display fields and selected HSK level."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Isolated PII and private account storage (`info` and `vault` documents)."
+    },
+    "/users/{userId}/private/vault": {
+      "schema": { "$ref": "#/entities/UserPrivateVault" },
+      "description": "Owner-only portable account vault snapshot storing password hashes and learning backup."
+    },
+    "/users/{userId}/progress/{docId}": {
+      "schema": { "$ref": "#/entities/LearningProgressDoc" },
+      "description": "Main HSK learning progress document (`main`) synced per learner."
+    },
+    "/users/{userId}/customWords/{wordId}": {
+      "schema": { "$ref": "#/entities/CustomVocabWord" },
+      "description": "Subcollection of AI-generated vocabulary words owned by the learner."
+    },
+    "/users/{userId}/teacherStates/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherState" },
+      "description": "Subcollection of per-student AI teacher states, chat logs, and evolved personalized curricula."
+    },
+    "/users/{userId}/teacherSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TeacherSessionArchive" },
+      "description": "Subcollection storing completed lesson transcripts and Sổ liên lạc summaries inside the student's session folder."
+    },
+    "/communityMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/CommunityMember" },
+      "description": "Non-PII synced learner entries shared across authenticated users for friends and leaderboard lists."
+    },
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/PublicShareConfig" },
+      "description": "Shared non-PII application configuration such as the canonical master referral URL (`publicShare`)."
+    },
+    "/appConfig/bankConfig": {
+      "schema": { "$ref": "#/entities/BankTransferConfig" },
+      "description": "VietQR bank transfer receiving account configuration writable only by owner admin and readable by signed-in learners."
+    },
+    "/emailRegistry/{emailHash}": {
+      "schema": { "$ref": "#/entities/EmailRegistryEntry" },
+      "description": "Non-PII SHA-256 email hash uniqueness index enforcing one account per email across providers."
+    },
+    "/phoneRegistry/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneRegistryEntry" },
+      "description": "Non-PII SHA-256 phone hash uniqueness index enforcing one account per phone number across providers."
+    },
+    "/passwordVaultLinks/{vaultKey}": {
+      "schema": { "$ref": "#/entities/PasswordVaultLink" },
+      "description": "Zero-PII AEAD-encrypted account vault links indexed by PBKDF2-derived lookup keys for cross-device Email+Password login."
+    },
+    "/adminMemberControls/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMemberControl" },
+      "description": "Member roles, VIP tiers, VNĐ balance, and permission toggles; readable via get by the owning learner or owner admin, writable and listable only by owner admin."
+    },
+    "/adminAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Owner-admin only immutable audit trail of administrative changes."
+    },
+    "/topUpRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/TopUpRequest" },
+      "description": "Student top-up deposit requests readable by the owner student or owner admin; only owner admin may approve/reject."
+    },
+    "/supportChats/{studentUid}": {
+      "schema": { "$ref": "#/entities/SupportChatThread" },
+      "description": "Support chat thread metadata accessible only to that student and owner admin."
+    },
+    "/supportChats/{studentUid}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/SupportChatMessage" },
+      "description": "Support chat messages accessible only to that student and owner admin."
+    },
+    "/adminDirectory/{uid}": {
+      "schema": { "$ref": "#/entities/AdminDirectoryEntry" },
+      "description": "Write-only cross-link learner directory readable and deletable solely by owner admin."
+    },
+    "/deviceRegistrations/{deviceHash}": {
+      "schema": { "$ref": "#/entities/DeviceRegistrationEntry" },
+      "description": "Rolling 30-day per-device account creation quota tracker keyed by SHA-256 device hash."
+    }
+  }
+}

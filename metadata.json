@@ -1,0 +1,10 @@
+{
+  "name": "Remix Hán Ngữ HSK 3.0 ver 1.1",
+  "description": "Ứng dụng học tiếng Trung chuẩn HSK 1–9 theo quy trình mới: từ vựng kèm phiên âm và ví dụ, luyện viết chữ Hán theo đúng thứ tự nét.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
